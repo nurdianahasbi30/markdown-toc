@@ -1,2 +1,2 @@
 import { slugify } from './slug.js';
-export function renderToc(h){return h.map(x=>`- [${x.text}](#${slugify(x.text)})`).join('\n');}
+export function renderToc(headings, depth=6){return headings.filter(h=>h.level<=depth).map(x=>`- [${x.text}](#${slugify(x.text)})`).join('\n');}
