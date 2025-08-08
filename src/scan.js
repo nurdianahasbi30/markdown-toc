@@ -1,1 +1,1 @@
-export function scanHeadings(md){return md.split('\n').flatMap(l=>{const m=l.match(/^(#{1,6})\s+(.+)$/);return m?[{level:m[1].length,text:m[2]}]:[];});}
+export function scanHeadings(md){let code=false;const out=[];for(const l of md.split('\n')){if(l.startsWith('```')){code=!code;continue;}if(code)continue;const m=l.match(/^(#{1,6})\s+(.+)$/);if(m)out.push({level:m[1].length,text:m[2]});}return out;}
