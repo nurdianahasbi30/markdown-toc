@@ -1,3 +1,5 @@
 # markdown-toc
 
-Generate markdown TOCs.
+```bash
+node bin/mdtoc.js README.md
+```
